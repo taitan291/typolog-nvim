@@ -51,6 +51,7 @@
             ++ [
               (pkgs.python313.withPackages (ps: [
                 ps.pynvim
+                ps.orjson
               ]))
             ];
         };
