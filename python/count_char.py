@@ -22,6 +22,8 @@ counts = Counter(keys)
 if not counts:
     print("キーの記録がまだありません\n")
     sys.exit()
+most_common_key = []
+count = []
 
-most_common_key, count = counts.most_common(1)[0]
-print(f"一番多いキー: {most_common_key}（{count}回）")
+for i, (key, count) in enumerate(counts.most_common(5), start=1):
+    print(f"{i}番目に多いキー: {key}（{count}回）")
