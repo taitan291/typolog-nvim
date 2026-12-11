@@ -10,7 +10,7 @@ local function time()
 end
 
 function M.setup()
-  require("typolog.command")
+	require("typolog.command")
 	local kns = vim.api.nvim_create_namespace("key_logger")
 	local ens = vim.api.nvim_create_namespace("error_logger")
 	local error_kinds = {
