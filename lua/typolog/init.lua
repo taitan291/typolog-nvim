@@ -3,7 +3,7 @@ local logs_path = vim.fn.stdpath("data") .. "/typolog/logs.jsonl"
 local logs_cache = {}
 local session_pid
 
-local function time()
+function M.time()
 	local sec, usec = vim.uv.gettimeofday()
 	local ms = math.floor(sec * 1000 + usec / 1000)
 	return ms

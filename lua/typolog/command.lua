@@ -1,5 +1,4 @@
 local logs_path = vim.fn.stdpath("data") .. "/typolog/logs.jsonl"
-local logs_buckup_path = vim.fn.stdpath("data") .. "/typolog/logs_backup.jsonl"
 -- local logs_zip_path = vim.fn.stdpath("data") .. "/typolog/logs.zip"
 
 -- local function save()
@@ -26,6 +25,7 @@ local logs_buckup_path = vim.fn.stdpath("data") .. "/typolog/logs_backup.jsonl"
 -- vim.api.nvim_create_user_command("SaveLogs", save, {})
 
 vim.api.nvim_create_user_command("CountChar", function()
+  local logs_buckup_path = vim.fn.stdpath("data") .. "/typolog/" .. os.time() .. "logs_backup.jsonl"
 	local f = io.open(logs_buckup_path, "r")
 	if f ~= nil then
 		f:close()
@@ -37,15 +37,17 @@ vim.api.nvim_create_user_command("CountChar", function()
 			"python3",
 			vim.api.nvim_get_runtime_file("python/count_char.py", false)[1],
 			logs_buckup_path,
-			vim.v.servername,
 		},
 		{ text = true },
 		function(obj)
-			if obj.code ~= 0 then
-				vim.schedule(function()
-					vim.notify(obj.stderr, vim.log.levels.ERROR)
-				end)
-			end
-		end
-	)
+			os.remove(temp_path)
+
+		  vim.schedule(function()
+        if obj.code ~= 0 then
+          vim.notify(obj.stderr, vim.log.levels.ERROR)
+          return
+        end
+			  vim.notify(vim.trim(obj.stdout), vim.log.levels.INFO)
+		  end)
+    end)
 end, {})
