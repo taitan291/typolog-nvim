@@ -4,10 +4,10 @@ from collections import Counter
 import orjson
 import pynvim
 
-nvim = pynvim.attach("socket", path="/tmp/nvim.sock")
 backup_path = sys.argv[1]
+socket_path = sys.argv[2]
+nvim = pynvim.attach("socket", path=socket_path)
 
-records = []
 keys = []
 
 with open(backup_path, "rb") as f:
@@ -21,6 +21,10 @@ with open(backup_path, "rb") as f:
 
 counts = Counter(keys)
 
-most_common_num, count = counts.most_common(1)[0]
-string = "一番多い数字:" + str(most_common_num) + "（" + str(count) + "回）"
+if not counts:
+    nvim.out_write("キーの記録がまだありません\n")
+    sys.exit()
+
+most_common_key, count = counts.most_common(1)[0]
+string = "一番多いキー:" + str(most_common_key) + "（" + str(count) + "回）"
 nvim.out_write(string + "\n")

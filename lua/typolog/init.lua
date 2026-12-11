@@ -19,7 +19,7 @@ function M.setup()
 		echoerr = true,
 	}
 	vim.fn.mkdir(vim.fn.stdpath("data") .. "/typolog/", "p")
-	vim.fn.mkdir(vim.fn.stdpath("data") .. "/typolog/logs_zip/", "p")
+	-- vim.fn.mkdir(vim.fn.stdpath("data") .. "/typolog/logs_zip/", "p")
 
 	vim.on_key(function(key, typed)
 		local readable = vim.fn.keytrans(typed ~= "" and typed or key)
