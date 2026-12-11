@@ -40,7 +40,7 @@ vim.api.nvim_create_user_command("CountChar", function()
 		},
 		{ text = true },
 		function(obj)
-			os.remove(temp_path)
+			os.remove(logs_buckup_path)
 
 		  vim.schedule(function()
         if obj.code ~= 0 then

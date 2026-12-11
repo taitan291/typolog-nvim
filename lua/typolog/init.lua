@@ -3,7 +3,7 @@ local logs_path = vim.fn.stdpath("data") .. "/typolog/logs.jsonl"
 local logs_cache = {}
 local session_pid
 
-function M.time()
+local function time()
 	local sec, usec = vim.uv.gettimeofday()
 	local ms = math.floor(sec * 1000 + usec / 1000)
 	return ms
@@ -35,7 +35,7 @@ function M.setup()
 		end
 	end, kns)
 
-	vim.ui_attach(ens, { ext_messages = false }, function(event, kind, content)
+	vim.ui_attach(ens, { ext_cmdline = true }, function(event, kind, content)
 		if event == "msg_show" and error_kinds[kind] then
 			local chunks = {}
 			for _, chunk in ipairs(content) do
