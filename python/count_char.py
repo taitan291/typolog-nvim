@@ -4,11 +4,12 @@ from collections import Counter
 import orjson
 import pynvim
 
-backup_path = sys.argv[1]
+temp_path = sys.argv[1]
+top_n = int(sys.argv[2])
 
 keys = []
 
-with open(backup_path, "rb") as f:
+with open(temp_path, "rb") as f:
     for line in f:
         if not line.strip():
             continue
@@ -25,5 +26,5 @@ if not counts:
 most_common_key = []
 count = []
 
-for i, (key, count) in enumerate(counts.most_common(5), start=1):
-    print(f"{i}番目に多いキー: {key}（{count}回）")
+for i, (key, count) in enumerate(counts.most_common(top_n), start=1):
+    print(f"{i}番目に多いキー: {key}（{count}回）\n")
